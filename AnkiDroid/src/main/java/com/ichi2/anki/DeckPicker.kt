@@ -508,6 +508,8 @@ open class DeckPicker :
     /** Called when the activity is first created.  */
     @Throws(SQLException::class)
     override fun onCreate(savedInstanceState: Bundle?) {
+        val streak = StreakHelper.getStreak(this)
+        android.widget.Toast.makeText(this, "🔥 Streak: $streak Days", android.widget.Toast.LENGTH_LONG).show()
         if (showedActivityFailedScreen(savedInstanceState)) {
             return
         }
